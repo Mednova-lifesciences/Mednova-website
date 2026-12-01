@@ -153,6 +153,8 @@
   .contact-section{max-width:1080px; margin:56px auto 0; padding:0 44px;}
   .contact-form{display:grid; gap:18px; margin-top:24px;}
   .contact-form .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .contact-form .form-field{display:grid; gap:8px; min-width:0;}
+  .contact-form label{font-size:14px; color:#D7DAD1;}
   .contact-form .form-row.single{grid-template-columns:1fr;}
   .contact-form input,
   .contact-form textarea{width:100%; border:1px solid rgba(255,255,255,0.16); border-radius:8px; background:rgba(255,255,255,0.05); color:#F0F0EA; padding:14px 16px; font-size:15px;}
@@ -184,6 +186,7 @@
   }
   @media (max-width:560px){
     .hero h1{font-size:29px;}
+    .contact-form .form-row{grid-template-columns:minmax(0,1fr);}
     .spec-table{padding:8px 24px;}
     .spec-row{grid-template-columns:1fr; gap:6px;}
     .footer-inner{flex-direction:column;}
@@ -362,18 +365,33 @@
   </div>
   <form class="contact-form" id="safetycoreForm">
     <div class="form-row">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="email" name="email" placeholder="Work email" required>
+      <div class="form-field">
+        <label for="safetycore-name">Your name (required)</label>
+        <input type="text" id="safetycore-name" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-field">
+        <label for="safetycore-email">Work email (required)</label>
+        <input type="email" id="safetycore-email" name="email" placeholder="Work email" required>
+      </div>
     </div>
     <div class="form-row">
-      <input type="text" name="organization" placeholder="Organization" required>
-      <input type="text" name="role" placeholder="Role / title" required>
+      <div class="form-field">
+        <label for="safetycore-organization">Organization (required)</label>
+        <input type="text" id="safetycore-organization" name="organization" placeholder="Organization" required>
+      </div>
+      <div class="form-field">
+        <label for="safetycore-role">Role or title (required)</label>
+        <input type="text" id="safetycore-role" name="role" placeholder="Role / title" required>
+      </div>
     </div>
     <div class="form-row single">
-      <textarea name="message" placeholder="Tell us about your product, safety team, or the demo focus" required></textarea>
+      <div class="form-field">
+        <label for="safetycore-message">What would you like to cover in the demo? (required)</label>
+        <textarea id="safetycore-message" name="message" placeholder="Tell us about your product, safety team, or the demo focus" required></textarea>
+      </div>
     </div>
     <button type="submit" class="cta-button">Send demo request</button>
-    <p class="form-status" id="safetycoreFormStatus"></p>
+    <p class="form-status" id="safetycoreFormStatus" role="status"></p>
     <p class="contact-hint">Prefer sending an email? <a href="mailto:info@mednovalife.com?subject=SafetyCore%20Demo%20Request">info@mednovalife.com</a>.</p>
   </form>
 </section>

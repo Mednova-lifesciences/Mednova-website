@@ -6,6 +6,7 @@
   const confirmationCard = document.getElementById('consultationConfirmation');
   const formCard = document.getElementById('consultationFormCard');
   const submitButton = document.getElementById('consultationSubmit');
+  const submitError = document.getElementById('consultationSubmitError');
   const modalDismissedKey = 'mednova-consultation-modal-dismissed';
   let lastFocusedElement = null;
   let focusableElements = [];
@@ -223,7 +224,7 @@
 
   function validateForm() {
     resetValidation();
-    const validFields = Object.keys(fieldElements).every((fieldName) => validateField(fieldName));
+    const validFields = Object.keys(fieldElements).map(validateField).every(Boolean);
     const validTime = validateTimeSelection();
     return validFields && validTime;
   }
@@ -254,6 +255,7 @@
 
   function resetForm() {
     form.reset();
+    submitError.textContent = '';
     timeButtons.forEach((button) => button.classList.remove('is-active'));
     resetValidation();
     formCard.classList.remove('is-hidden');
@@ -348,6 +350,8 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submitButton.disabled) return;
+    submitError.textContent = '';
     if (!validateForm()) {
       const firstInvalidField = document.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea, .time-slot-group.invalid');
       if (firstInvalidField) {
@@ -377,15 +381,10 @@
       await submitConsultationRequest(values);
       showConfirmation(values);
     } catch (error) {
-      submitButton.textContent = error.message || 'Unable to submit your request right now.';
-      submitButton.classList.remove('is-loading');
-      submitButton.disabled = false;
-      window.setTimeout(() => {
-        setSubmitting(false);
-      }, 800);
-      return;
+      submitError.textContent = error.message || 'Unable to submit your request right now.';
+    } finally {
+      setSubmitting(false);
     }
-    setSubmitting(false);
   });
 
   document.getElementById('bookAnotherConsultation')?.addEventListener('click', () => {

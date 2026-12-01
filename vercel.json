@@ -2,6 +2,10 @@
   "version": 2,
   "builds": [
     {
+      "src": "frontend/config.js",
+      "use": "@vercel/static"
+    },
+    {
       "src": "frontend/index.html",
       "use": "@vercel/static"
     },
